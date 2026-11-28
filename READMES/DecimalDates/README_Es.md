@@ -1,37 +1,84 @@
 # Decimal Dates ⏱️
 
-Convierte cualquier fecha en **años decimales** al instante.
+Convierte cualquier fecha en años decimales, al instante.
 
-Añades una fecha (cumpleaños, hito, acontecimiento) y la app te indica cuántos años han pasado o cuántos quedan, con los decimales que elijas.
+Ponle un nombre a una fecha —un cumpleaños, una meta, un viaje— y Decimal Dates
+te dice cuántos años han pasado o cuántos faltan, con los decimales que elijas.
 
 ```
-Cumpleaños       12/03/2014  →  12,71 años transcurridos
-Viaje            01/07/2027  →  −0,60 años restantes
+Cumpleaños de papá  12/03/2014  →  +12.3456 años transcurridos
+Viaje a Japón       01/07/2027  →  -0.7104 años restantes
 ```
 
-## Funcionalidades
+## Qué puedes hacer
 
-- **Eventos** con nombre, fecha y hora opcional.
-- **Años decimales** con la precisión que elijas, de 1 a 8 decimales.
-- **Actualización automática** en el intervalo óptimo para la precisión elegida.
-- **Avisos locales** cuando llega la fecha y cada año (con permiso del sistema).
-- **Tres estilos de widget** de inicio, redimensionables, con colores para el pasado y para el futuro.
-- **Modo claro y oscuro**, también en el widget.
-- **20 idiomas**, cambiables sin reiniciar la app.
-- **Menú lateral** con todas las opciones.
+- Ver el tiempo transcurrido o restante en **años decimales**, con precisión de 1 a 8 decimales.
+- Recibir **avisos locales** cuando llega la fecha y cada año.
+- Añadir **widgets** a la pantalla de inicio, en tres estilos y con colores para pasado y futuro.
+- **Compartir fechas por QR**: genera un código para exportar una fecha y escanea el de otra persona para importarla.
+- Elegir entre **claro y oscuro** y **20 idiomas**.
+- Llevar las fechas siempre en el dispositivo, con copia de seguridad automática.
 
-## Privacidad
+## Política de privacidad
 
-Las fechas se guardan **solo en tu dispositivo**. La app no tiene cuentas ni servidores propios y no recoge datos personales.
+Decimal Dates guarda tus eventos **solo en este dispositivo**. La aplicación no
+tiene acceso a internet, no envía ningún dato a ningún sitio y no usa analíticas
+ni publicidad. Los avisos tampoco muestran el nombre de tus fechas en la
+pantalla de bloqueo.
 
-## Estado
+- **Todo se queda en tu teléfono**
+- **Sin publicidad ni seguimiento**
+- **Sin cuenta ni registro**
+- **Para borrarlo todo, desinstala la aplicación**
 
-Proyecto en desarrollo activo. La versión actual es **beta** y todavía no se ha publicado en Google Play.
+### Qué información se guarda
 
-## Licencia
+En el dispositivo se guarda el nombre que diste a cada fecha, la fecha y la hora
+(si las hay), si quieres avisos, la precisión decimal, el idioma, el tema y los
+textos de los widgets. Ninguna de esa información sale del teléfono ni se
+comparte con terceros.
 
-Código bajo **licencia MIT**. El nombre «Decimal Dates», la marca «VirgiliApps.dev» y la identidad gráfica (logo e iconos) no están incluidos.
+### Permisos que pide la app
 
-## Créditos
+- **Notificaciones**: para avisarte cuando llega la fecha o cada año. Puedes
+  desactivarlas cuando quieras desde los ajustes del sistema.
+- **Cámara**: solo si tú abres el escáner de QR. El código se lee en el
+  dispositivo y no se envía a ningún servidor.
 
-Proyecto de **VirgiliApps** — titular: Oriol Virgili Garrigós.
+No se pide acceso a internet, ni a la ubicación, ni a los contactos, ni a
+ningún otro dato personal.
+
+### Compartir por QR
+
+Cuando generas un código QR, tú decides qué compartir. El código contiene el
+nombre de la fecha, la fecha, la hora y si tiene avisos activos. No incluye
+ningún identificador interno ni ningún otro dato de tu dispositivo. Escanear
+un código de otra persona solo añade una fecha nueva a tu teléfono.
+
+### Conservación y borrado
+
+Los datos se conservan hasta que desinstalas la aplicación. No hay copia en la
+nube ni servicio al que pedir la supresión: para borrarlos basta con
+desinstalar la app. Si se vuelve a instalar, empieza vacía.
+
+### Responsable y contacto
+
+El responsable de esta aplicación es **VirgiliApps.dev**.
+Puedes encontrar información de contacto en
+[https://urivg2006.github.io/VirgiliApps.dev/](https://urivg2006.github.io/VirgiliApps.dev/).
+
+### Tus derechos
+
+Como los datos no salen del dispositivo, tú los controlas en todo momento.
+Puedes modificarlos, borrarlos o desactivar los avisos desde la propia app, y
+eliminarlos definitivamente desinstalándola. Si tienes alguna cuestión sobre
+privacidad, escribe al sitio web indicado arriba.
+
+### Cambios en esta política
+
+Si en el futuro la política cambia, se actualizará en esta misma página.
+
+---
+
+© 2026 VirgiliApps.dev · El código se libera bajo licencia MIT. El nombre, la
+marca «VirgiliApps.dev» y la identidad gráfica quedan reservados.

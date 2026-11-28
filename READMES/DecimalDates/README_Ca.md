@@ -1,37 +1,84 @@
 # Decimal Dates ⏱️
 
-Converteix qualsevol data en **anys decimals** a l'instant.
+Converteix qualsevol data en anys decimals, a l'instant.
 
-Afegeixes una data (aniversari, fita, esdeveniment) i l'app t'indica quants anys han passat o quants en queden, amb els decimals que triïs.
+Dóna-li un nom a una data —un aniversari, una fita, un viatge— i Decimal Dates
+et diu quants anys han passat o quants en queden, amb els decimals que triïs.
 
 ```
-Aniversari       12/03/2014  →  12,71 anys transcorreguts
-Viatge           01/07/2027  →  −0,60 anys restants
+Aniversari pare   12/03/2014  →  +12.3456 anys transcorreguts
+Viatge Japó       01/07/2027  →  -0.7104 anys restants
 ```
 
-## Funcionalitats
+## Què pots fer-hi
 
-- **Esdeveniments** amb nom, data i hora opcional.
-- **Anys decimals** amb la precisió que triïs, d'1 a 8 decimals.
-- **Actualització automàtica** a l'interval òptim per a la precisió triada.
-- **Avisos locals** quan arriba la data i cada any (amb permís del sistema).
-- **Tres estils de widget** d'inici, redimensionables, amb colors per al passat i per al futur.
-- **Mode clar i fosc**, també al widget.
-- **20 idiomes**, canviables sense reiniciar l'app.
-- **Calaix lateral** amb totes les opcions.
+- Veure el temps transcorregut o restant en **anys decimals**, amb precisió d'1 a 8 decimals.
+- Rebre **avisos locals** quan arriba la data i cada any.
+- Afegir **widgets** a la pantalla d'inici, en tres estils i amb colors per a passat i futur.
+- **Compartir dates per QR**: genera un codi per exportar una data i escaneja'n un d'una altra persona per importar-la.
+- Tria entre **clar i fosc** i **20 idiomes**.
+- Portar les dates sempre al dispositiu, amb còpia de seguretat automàtica.
 
-## Privacitat
+## Política de privacitat
 
-Les dates es guarden **només al teu dispositiu**. L'app no té comptes ni servidors propis i no recull dades personals.
+Decimal Dates desa els teus esdeveniments **només en aquest dispositiu**.
+L'aplicació no té accés a internet, no envia cap dada enlloc i no fa servir
+analytics ni publicitat. Els avisos tampoc no mostren el nom de les teves dates
+a la pantalla de bloqueig.
 
-## Estat
+- **Tot es queda al teu telèfon**
+- **Sense publicitat ni seguiment**
+- **Sense compte ni registre**
+- **Per esborrar-ho tot, desinstal·la l'aplicació**
 
-Projecte en desenvolupament actiu. La versió actual és **beta** i encara no s'ha publicat a Google Play.
+### Quina informació es guarda
 
-## Llicència
+Al dispositiu es desa el nom que posàs a cada data, la data i l'hora (si n'hi
+ha), si vols avisos, la precisió decimal, l'idioma, el tema i els textos dels
+widgets. Cap d'aquesta informació surt del telèfon ni es comparteix amb
+tercers.
 
-Codi sota **llicència MIT**. El nom «Decimal Dates», la marca «VirgiliApps.dev» i la identitat gràfica (logo i icones) no hi estan inclosos.
+### Permisos que demana l'app
 
-## Crèdits
+- **Notificacions**: per avisar-te quan arriba la data o cada any. Pots
+  desactivar-les quan vulguis des dels ajustos del sistema.
+- **Càmera**: només si tu obres l'escàner de QR. El codi es llegeix al
+  dispositiu i no s'envia a cap servidor.
 
-Projecte de **VirgiliApps** — titular: Oriol Virgili Garrigós.
+No es demana accés a internet, ni a la ubicació, ni als contactes, ni a cap
+altre dada personal.
+
+### Compartir per QR
+
+Quan generes un codi QR, tu decideixes què vols compartir. El codi conté el
+nom de la data, la data, l'hora i si té avisos actius. No inclou cap identificador
+intern ni cap altra dada del teu dispositiu. Escanejar un codi d'una altra
+persona només afegeix una data nova al teu telèfon.
+
+### Conservació i esborrament
+
+Les dades es conserven fins que desinstal·les l'aplicació. No hi ha còpia al
+núvol ni servei al qual es pugui demanar la supressió: per esborrar-les,
+n'hi ha prou de desinstal·lar l'app. Si torna a instal·lar-se, comença buida.
+
+### Responsable i contacte
+
+El responsable d'aquesta aplicació és **VirgiliApps.dev**.
+Pots trobar-hi informació de contacte a
+[https://urivg2006.github.io/VirgiliApps.dev/](https://urivg2006.github.io/VirgiliApps.dev/).
+
+### Els teus drets
+
+Com que les dades no surten del dispositiu, ets qui les controla en tot
+moment. Pots modificar-les, esborrar-les o desactivar els avisos des de la
+pròpia app, i eliminar-les definitivament desinstal·lant-la. Si tens alguna
+qüestió sobre privacitat, escriu al lloc web indicat a sobre.
+
+### Canvis en aquesta política
+
+Si en el futur la política canvia, s'actualitzarà en aquesta mateixa pàgina.
+
+---
+
+© 2026 VirgiliApps.dev · El codi s'allibera sota llicència MIT. El nom, la
+marca «VirgiliApps.dev» i la identitat gràfica resten reservats.
