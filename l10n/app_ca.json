@@ -6,7 +6,7 @@
   "viewExploreCity": "Veure l'app (Beta)",
   "viewDocsExploreCity": "Documentació",
   "development": "Apps en desenvolupament:",
-  "viewDecimalDates": "Proximament 2027",
+  "viewDecimalDates": "Proximament 2027 (En proves)",
   "viewSmartCart": "Proximament",
   "viewToca_Piscina": "Proximament",
   "viewDocsToca_Piscina": "Documentació",
@@ -15,5 +15,11 @@
   "viewDescriptionSmartCart": "Organitza la teva llista de la compra classifica-la per tipus i per marca o supermercat, marca els articles que ja tens al carret",
   "viewDescriptionToca_Piscina": "Gestiona les reserves de la piscina, bloquejant els horaris disponibles i dates disponibles, bloquejant usuaris o limitant hores dels usuaris",
   "webs": "Webs en desenvolupament:",
-  "websDescription": "Proximament 2027"
+  "websDescription": "Proximament 2027",
+  "pageTitleDecimalDates": "DecimalDates — Documentació",
+  "pageTitleSmartCart": "SmartCart — Documentació",
+  "pageTitleToca_Piscina": "Toca_Piscina — Documentació",
+  "pageTitleExploreCity": "ExploreCity — Documentació",
+  "viewDocsDecimalDates": "Documentació",
+  "viewDocsSmartCart": "Documentació"
 }

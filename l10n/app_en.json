@@ -6,7 +6,7 @@
   "viewExploreCity": "View the app (Beta)",
   "viewDocsExploreCity": "Documentation",
   "development": "Apps in development:",
-  "viewDecimalDates": "Coming soon 2027",
+  "viewDecimalDates": "Coming soon 2027 (Testing)",
   "viewSmartCart": "Coming soon",
   "viewToca_Piscina": "Coming soon",
   "viewDocsToca_Piscina": "Documentation",
@@ -15,5 +15,11 @@
   "viewDescriptionSmartCart": "Organize your shopping list, classify it by type and by brand or supermarket, mark the items you already have in the cart",
   "viewDescriptionToca_Piscina": "Manage the pool reservations, blocking available time slots and dates, blocking users or limiting their hours",
   "webs": "Webs in development:",
-  "websDescription": "Coming soon 2027"
+  "websDescription": "Coming soon 2027",
+  "pageTitleDecimalDates": "DecimalDates — Documentation",
+  "pageTitleSmartCart": "SmartCart — Documentation",
+  "pageTitleToca_Piscina": "Toca_Piscina — Documentation",
+  "pageTitleExploreCity": "ExploreCity — Documentation",
+  "viewDocsDecimalDates": "Documentation",
+  "viewDocsSmartCart": "Documentation"
 }

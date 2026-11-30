@@ -65,7 +65,7 @@ again, it starts empty.
 
 The controller of this application is **VirgiliApps.dev**.
 You can find contact information at
-[https://urivg2006.github.io/VirgiliApps.dev/](https://urivg2006.github.io/VirgiliApps.dev/).
+[https://urivg2006.github.io/VirgiliApps.dev/about](https://urivg2006.github.io/VirgiliApps.dev/about).
 
 ### Your rights
 
@@ -80,5 +80,5 @@ If this policy changes in the future, it will be updated on this same page.
 
 ---
 
-© 2026 VirgiliApps.dev · The source code is released under the MIT licence.
-The name, the «VirgiliApps.dev» brand and the visual identity remain reserved.
+© 2026 VirgiliApps · The source code is released under the MIT licence.
+The name, the «VirgiliApps» brand and the visual identity remain reserved.

@@ -65,7 +65,7 @@ desinstalar la app. Si se vuelve a instalar, empieza vacía.
 
 El responsable de esta aplicación es **VirgiliApps.dev**.
 Puedes encontrar información de contacto en
-[https://urivg2006.github.io/VirgiliApps.dev/](https://urivg2006.github.io/VirgiliApps.dev/).
+[https://urivg2006.github.io/VirgiliApps.dev/about](https://urivg2006.github.io/VirgiliApps.dev/about).
 
 ### Tus derechos
 
@@ -80,5 +80,5 @@ Si en el futuro la política cambia, se actualizará en esta misma página.
 
 ---
 
-© 2026 VirgiliApps.dev · El código se libera bajo licencia MIT. El nombre, la
-marca «VirgiliApps.dev» y la identidad gráfica quedan reservados.
+© 2026 VirgiliApps · El código se libera bajo licencia MIT. El nombre, la
+marca «VirgiliApps» y la identidad gráfica quedan reservados.

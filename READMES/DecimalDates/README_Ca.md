@@ -65,7 +65,7 @@ n'hi ha prou de desinstal·lar l'app. Si torna a instal·lar-se, comença buida.
 
 El responsable d'aquesta aplicació és **VirgiliApps.dev**.
 Pots trobar-hi informació de contacte a
-[https://urivg2006.github.io/VirgiliApps.dev/](https://urivg2006.github.io/VirgiliApps.dev/).
+[https://urivg2006.github.io/VirgiliApps.dev/about](https://urivg2006.github.io/VirgiliApps.dev/about).
 
 ### Els teus drets
 
@@ -80,5 +80,5 @@ Si en el futur la política canvia, s'actualitzarà en aquesta mateixa pàgina.
 
 ---
 
-© 2026 VirgiliApps.dev · El codi s'allibera sota llicència MIT. El nom, la
-marca «VirgiliApps.dev» i la identitat gràfica resten reservats.
+© 2026 VirgiliApps · El codi s'allibera sota llicència MIT. El nom, la
+marca «VirgiliApps» i la identitat gràfica resten reservats.
