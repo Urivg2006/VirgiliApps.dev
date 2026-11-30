@@ -98,6 +98,7 @@
 
   <script src="https://cdn.jsdelivr.net/npm/marked@15.0.7/marked.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/dompurify@3.2.6/dist/purify.min.js"></script>
+  <script src="./l10n/idioma.js"></script>
   <script>
     const readmeFiles = {
       ca: "./READMES/DecimalDates/README_Ca.md",
@@ -106,6 +107,8 @@
     };
     const languageSelect = document.getElementById("languageSelect");
     const readmeContent = document.getElementById("readmeContent");
+    const initialLanguage = window.VirgiliAppsLanguage.getPreferred();
+    languageSelect.value = initialLanguage;
 
     async function loadReadme(language) {
       readmeContent.innerHTML = '<p class="text-center text-secondary">Carregant la documentació...</p>';
@@ -127,8 +130,11 @@
       }
     }
 
-    languageSelect.addEventListener("change", () => loadReadme(languageSelect.value));
-    loadReadme(languageSelect.value);
+    languageSelect.addEventListener("change", () => {
+      const language = window.VirgiliAppsLanguage.setPreferred(languageSelect.value);
+      loadReadme(language);
+    });
+    loadReadme(initialLanguage);
   </script>
 </body>
 
