@@ -1,4 +1,4 @@
-# 🛒 Supermercat
+# 🛒 IntelliCart
 
 Aplicació Flutter per gestionar la **llista de la compra**, amb disseny Material 3 i suport multilingüe.
 

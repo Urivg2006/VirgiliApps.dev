@@ -1,4 +1,4 @@
-# 🛒 Shopping List
+# 🛒 IntelliCart
 
 A Flutter app for managing your **shopping list**, with Material 3 design and multilingual support.
 

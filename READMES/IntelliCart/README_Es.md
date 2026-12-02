@@ -1,4 +1,4 @@
-# 🛒 Lista de la compra
+# 🛒 IntelliCart
 
 Aplicación Flutter para gestionar la **lista de la compra**, con diseño Material 3 y soporte multilingüe.
 
