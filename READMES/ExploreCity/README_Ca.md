@@ -1,72 +1,80 @@
-# ExploreCity
+### ExploreCity
 
-Aplicació Flutter (Material 3) per **descobrir, filtrar i comparar ciutats** segons les teves preferències: demografia, clima, seguretat, economia, serveis i turisme.
+Aplicació Flutter (Material 3) per descobrir, filtrar i comparar 10.000 ciutats d'arreu del món.
+Producció: https://explorecity.web.app
 
-Pantalla principal amb hero nocturn, cercador i filtres → fitxa de detall per ciutat → comparador paral·lel de 2 a 4 ciutats.
+### Funcionalitats
 
-**Producció:** https://explorecity.web.app
+- Cercador de ciutats, amb 10.000 ciutats carregades.
+- Puntuació de 0 a 100, amb normalització per percentil.
+- 14 filtres en 6 seccions.
+- Fitxa de detall amb 7 seccions de mètriques: Demografia i Territori, Medi Ambient i Clima, Seguretat i Societat, Economia i Costos, Serveis, Llocs d'Interès i Estada i Allotjament.
+- Comparador de 2 a 4 ciutats.
+- 50 idiomes, amb el català com a base.
+- Contacte i reporte de dades.
 
-## Funcionalitats
+### Puntuació de ciutats
 
-- **Cercador** de ciutats per nom o país, amb neteja ràpida.
-- **Puntuació general 0–100** calculada a l'app a partir de les mètriques amb normalització per percentil, amb subtotals per categoria a la fitxa de detall. Cinc perfils de preferència (Equilibri, Pressupost, Qualitat de vida, Viatge i Família) ajusten els pesos des d'un desplegable a la capçalera de resultats. La llista s'ordena de més a menys puntuació i mostra un badge a cada ciutat.
-- **14 filtres** organitzats en 6 seccions (demografia, medi ambient, seguretat, economia, serveis, cultura/turisme) en un panell plegable.
-- **Fitxa de detall** per ciutat: població, temperatura, salari, 7 seccions de mètriques, llocs d'interès i exemples d'allotjament.
-- **Comparador de 2 a 4 ciutats** amb les mètriques en paral·lel i el millor valor de cada fila ressaltat en verd.
-- **50 idiomes** amb selector a la capçalera i preferència guardada al dispositiu.
-- **Contacte i report de dades**: formulari per enviar missatges i informar d'errors a les dades.
+#### Normalització
 
-## Puntuació de ciutats
+Cada mètrica es converteix en un rang percentil de 0 a 1 dins de les ciutats carregades, perquè els valors extrems no trenquin l'escala. La puntuació final es reescala a tot el rang de 0 a 100: la millor ciutat obté 100 i la pitjor, 0. Els subtotals per categoria es reescalen de forma independent.
 
-Cada ciutat rep una **puntuació general de 0 a 100** i uns subtotals per categoria, calculats a l'app a partir de les mètriques de cada ciutat. El càlcul és automàtic: en afegir o modificar ciutats, els percentils i les puntuacions es recalculen en carregar les dades.
+Quan una ciutat no té una dada directa, s'assigna la mediana de les ciutats del mateix país i es marca com a estimació a la fitxa, amb la insígnia «Estimació» a l'apartat corresponent. El valor és orientatiu: serveix per comparar, no com a mesura exacta d'aquella ciutat.
 
-### Normalització
+#### Categories
 
-- Cada mètrica es converteix en un **rang percentil** (0–1) dins del conjunt de ciutats carregades. Així els valors extrems (per exemple, una àrea mal importada) no aplanen la resta.
-- La puntuació final es rescalfa perquè ocupi tot el rang 0–100: la millor ciutat puntua 100 i la pitjor 0.
-- Els subtotals de cada categoria es rescalfen de manera independent perquè les barres siguin comparables entre si.
-- Si una ciutat no té una dada, la mètrica s'ignora per a ella i el pes es reparteix entre les mètriques disponibles. Un camp absent es distingeix d'un zero legítim (transport gratuït, 0 °C).
+- Demografia i Territori: població, àrea i densitat.
+- Medi Ambient i Clima: temperatura mitjana, mínima i màxima, hores de sol a l'any i qualitat de l'aire (AQI).
+- Seguretat i Societat: índex de seguretat i nivell d'anglès.
+- Economia i Costos: cost de vida, lloguer mitjà i salari net mitjà.
+- Serveis: velocitat d'internet, cost del transport i índex de sanitat.
+- Llocs d'Interès: puntuació d'atraccions turístiques, llocs UNESCO i exemples de llocs.
+- Estada i Allotjament: preus econòmic, mitjà i de luxe, i exemples d'allotjament.
 
-### Categories
+#### Perfils i pesos
 
-`demographics`, `safety`, `economy`, `services`, `environment` i `interest`. La fitxa de detall només mostra les categories amb pes en el perfil actiu.
-
-### Perfils i pesos
-
-El perfil es tria des del desplegable de la capçalera de resultats. **Equilibri** és el perfil per defecte i està orientat a viure-hi.
+La puntuació depèn del perfil triat. Cada perfil reparteix 100 punts entre les mètriques: Equilibri, Pressupost, Qualitat de vida, Viatge i Família. A la taula de pesos, una fletxa cap amunt vol dir que com més alt és el valor, millor; una fletxa cap avall, que com més baix, millor. La temperatura mitjana puntua per proximitat al rang ideal de 18 a 24 °C.
 
 | Mètrica | Equilibri | Pressupost | Qualitat de vida | Viatge | Família |
 |---|---:|---:|---:|---:|---:|
-| `safetyIndex` ↑ | 16 | 10 | 18 | 14 | 18 |
-| `englishLevel` ↑ | 5 | 4 | 6 | 6 | 6 |
-| `costOfLivingIndex` ↓ | 11 | 20 | 5 | 4 | 12 |
-| `avgNetSalaryEur` ↑ | 11 | 8 | 5 | 0 | 8 |
-| `avgRentEur` ↓ | 7 | 18 | 3 | 3 | 10 |
-| `transportCostEur` ↓ | 5 | 8 | 4 | 8 | 5 |
-| `accommodationMidRangeEur` ↓ | 5 | 10 | 2 | 16 | 3 |
-| `healthcareIndex` ↑ | 14 | 6 | 20 | 3 | 16 |
-| `internetMbps` ↑ | 9 | 6 | 12 | 3 | 6 |
-| `aqi` ↓ | 9 | 6 | 15 | 5 | 8 |
-| `sunHoursPerYear` ↑ | 3 | 0 | 4 | 8 | 2 |
-| `touristAttractions` ↑ | 3 | 2 | 2 | 14 | 1 |
-| `unescoSites` ↑ | 2 | 1 | 2 | 12 | 1 |
-| `areaKm2` ↑ | 0 | 0 | 0 | 0 | 2 |
-| `density` ↓ | 0 | 0 | 0 | 0 | 1 |
-| `avgTemperature` (ideal 18–24 °C) | 0 | 1 | 2 | 4 | 1 |
+| Índex de seguretat ↑ | 16 | 10 | 18 | 14 | 18 |
+| Nivell d'anglès ↑ | 5 | 4 | 6 | 6 | 6 |
+| Cost de vida ↓ | 11 | 20 | 5 | 4 | 12 |
+| Salari net mitjà ↑ | 11 | 8 | 5 | 0 | 8 |
+| Lloguer mitjà ↓ | 7 | 18 | 3 | 3 | 10 |
+| Cost del transport ↓ | 5 | 8 | 4 | 8 | 5 |
+| Allotjament de gamma mitjana ↓ | 5 | 10 | 2 | 16 | 3 |
+| Índex de sanitat ↑ | 14 | 6 | 20 | 3 | 16 |
+| Internet ↑ | 9 | 6 | 12 | 3 | 6 |
+| Qualitat de l'aire ↓ | 9 | 6 | 15 | 5 | 8 |
+| Hores de sol a l'any ↑ | 3 | 0 | 4 | 8 | 2 |
+| Atraccions turístiques ↑ | 3 | 2 | 2 | 14 | 1 |
+| Llocs UNESCO ↑ | 2 | 1 | 2 | 12 | 1 |
+| Àrea ↑ | 0 | 0 | 0 | 0 | 2 |
+| Densitat ↓ | 0 | 0 | 0 | 0 | 1 |
+| Temperatura mitjana (ideal: 18–24 °C) | 0 | 1 | 2 | 4 | 1 |
 | **Total** | **100** | **100** | **100** | **100** | **100** |
 
-↑ més és millor · ↓ menys és millor · `avgTemperature` es puntua per proximitat al rang ideal, no per «més calor millor».
+↑ com més alt, millor · ↓ com més baix, millor · La temperatura mitjana puntua per proximitat al rang ideal, no per «com més calor, millor».
 
-## Idiomes
+### Idiomes
 
-50 idiomes amb el **català com a base**.
+50 idiomes, amb el català com a idioma base.
 
-L'idioma es canvia des del desplegable de la capçalera (opció «Idioma del sistema» + 50 idiomes) i es conserva entre sessions.
+### Fonts de dades
 
-## Fonts de dades
+- Demografia i Territori: Wikidata · GeoNames
+- Medi Ambient i Clima: Open-Meteo (ERA5 · CAMS)
+- Seguretat i Societat: Numbeo · EF English Proficiency Index
+- Economia i Costos: Numbeo · SalaryExplorer
+- Serveis: Ookla Speedtest Global Index · Numbeo
+- Llocs d'Interès: OpenStreetMap · UNESCO World Heritage Centre · Wikidata
+- Estada i Allotjament: OpenStreetMap · Numbeo · Booking · Hostelworld
 
-Dades oficials municipals i Eurostat · Climate-Data.org i IQAir (aire) · Numbeo (seguretat, cost de vida, lloguer i salari) · EF English Proficiency Index · SalaryExplorer · Ookla Speedtest Global Index (internet) · UNESCO World Heritage Centre i organismes oficials de turisme · Preus d'allotjament (Booking, Hostelworld, Numbeo).
+Les dades són orientatives i poden variar segons l'any de l'estudi. Quan una ciutat no té una dada directa, s'assigna la mediana del seu país i es marca com a estimació a la fitxa.
 
-## Crèdits
+Atribucions: © OpenStreetMap contributors (ODbL) · Wikidata (CC0) · GeoNames (CC BY 4.0) · Open-Meteo.
 
-Projecte de **VirgiliApps** — titular: Oriol Virgili Garrigós.
+### Crèdits
+
+Projecte de VirgiliApps — titular: Oriol Virgili Garrigós.

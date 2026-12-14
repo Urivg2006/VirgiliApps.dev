@@ -1,72 +1,80 @@
-# ExploreCity
+### ExploreCity
 
-Aplicación Flutter (Material 3) para **descubrir, filtrar y comparar ciudades** según tus preferencias: demografía, clima, seguridad, economía, servicios y turismo.
+Aplicación Flutter (Material 3) para descubrir, filtrar y comparar 10.000 ciudades de todo el mundo.
+Producción: https://explorecity.web.app
 
-Pantalla principal con un hero nocturno, buscador y filtros → ficha de detalle de cada ciudad → comparador paralelo de 2 a 4 ciudades.
+### Funcionalidades
 
-**Producción:** https://explorecity.web.app
+- Buscador de ciudades, con 10.000 ciudades cargadas.
+- Puntuación de 0 a 100, con normalización por percentil.
+- 14 filtros en 6 secciones.
+- Ficha de detalle con 7 secciones de métricas: Demografía y Territorio, Medio Ambiente y Clima, Seguridad y Sociedad, Economía y Costes, Servicios, Lugares de Interés y Estancia y Alojamiento.
+- Comparador de 2 a 4 ciudades.
+- 50 idiomas, con el catalán como idioma base.
+- Contacto e informes de datos.
 
-## Funcionalidades
+### Puntuación de las ciudades
 
-- **Buscador** de ciudades por nombre o país, con opción para borrar rápidamente.
-- **Puntuación general de 0 a 100** calculada en la app a partir de las métricas normalizadas por percentiles, con subtotales por categoría en la ficha de detalle. Cinco perfiles de preferencias (Equilibrio, Presupuesto, Calidad de vida, Viaje y Familia) ajustan los pesos desde un menú desplegable en la cabecera de resultados. La lista se ordena de mayor a menor puntuación y muestra una insignia para cada ciudad.
-- **14 filtros** organizados en 6 secciones (demografía, medio ambiente, seguridad, economía, servicios, cultura y turismo) en un panel desplegable.
-- **Ficha de detalle** de cada ciudad: población, temperatura, salario, 7 secciones de métricas, lugares de interés y ejemplos de alojamiento.
-- **Comparador de 2 a 4 ciudades** con las métricas en paralelo y el mejor valor de cada fila resaltado en verde.
-- **50 idiomas** con selector en la cabecera y preferencia guardada en el dispositivo.
-- **Contacto e informes de datos**: formulario para enviar mensajes e informar de errores en los datos.
+#### Normalización
 
-## Puntuación de las ciudades
+Cada métrica se convierte en un rango percentil de 0 a 1 dentro de las ciudades cargadas, para que los valores extremos no distorsionen la escala. La puntuación final se vuelve a escalar a todo el rango de 0 a 100: la mejor ciudad obtiene 100 y la peor, 0. Los subtotales por categoría se reescalan de forma independiente.
 
-Cada ciudad recibe una **puntuación general de 0 a 100** y subtotales por categoría, calculados en la app a partir de las métricas de cada ciudad. El cálculo es automático: al añadir o modificar ciudades, los percentiles y las puntuaciones se vuelven a calcular al cargar los datos.
+Cuando una ciudad no tiene un dato directo, se asigna la mediana de las ciudades del mismo país y se marca como estimación en la ficha, con la insignia «Estimación» en el apartado correspondiente. El valor es orientativo: sirve para comparar, no como una medida exacta de esa ciudad.
 
-### Normalización
+#### Categorías
 
-- Cada métrica se convierte en un **rango percentil** (0–1) dentro del conjunto de ciudades cargadas. Así, los valores extremos (por ejemplo, un área mal importada) no aplanan el resto.
-- La puntuación final se reescala para cubrir todo el rango de 0 a 100: la mejor ciudad obtiene 100 y la peor, 0.
-- Los subtotales de cada categoría se reescalan de forma independiente para que las barras puedan compararse entre sí.
-- Si una ciudad no tiene un dato, la métrica se ignora para esa ciudad y el peso se reparte entre las métricas disponibles. Un campo ausente se distingue de un cero válido (transporte gratuito, 0 °C).
+- Demografía y Territorio: población, área y densidad.
+- Medio Ambiente y Clima: temperatura media, mínima y máxima, horas de sol al año y calidad del aire (AQI).
+- Seguridad y Sociedad: índice de seguridad y nivel de inglés.
+- Economía y Costes: coste de vida, alquiler medio y salario neto medio.
+- Servicios: velocidad de internet, coste del transporte e índice de sanidad.
+- Lugares de Interés: puntuación de atracciones turísticas, lugares UNESCO y ejemplos de lugares.
+- Estancia y Alojamiento: precios económico, medio y de lujo, y ejemplos de alojamiento.
 
-### Categorías
+#### Perfiles y pesos
 
-`demographics`, `safety`, `economy`, `services`, `environment` e `interest`. La ficha de detalle solo muestra las categorías con peso en el perfil activo.
-
-### Perfiles y pesos
-
-El perfil se selecciona desde el menú desplegable de la cabecera de resultados. **Equilibrio** es el perfil predeterminado y está orientado a vivir en la ciudad.
+La puntuación depende del perfil elegido. Cada perfil distribuye 100 puntos entre las métricas: Equilibrio, Presupuesto, Calidad de vida, Viaje y Familia. En la tabla de pesos, una flecha hacia arriba significa que cuanto más alto sea el valor, mejor; una flecha hacia abajo significa que cuanto más bajo sea el valor, mejor. La temperatura media se puntúa por proximidad al rango ideal de 18 a 24 °C.
 
 | Métrica | Equilibrio | Presupuesto | Calidad de vida | Viaje | Familia |
 |---|---:|---:|---:|---:|---:|
-| `safetyIndex` ↑ | 16 | 10 | 18 | 14 | 18 |
-| `englishLevel` ↑ | 5 | 4 | 6 | 6 | 6 |
-| `costOfLivingIndex` ↓ | 11 | 20 | 5 | 4 | 12 |
-| `avgNetSalaryEur` ↑ | 11 | 8 | 5 | 0 | 8 |
-| `avgRentEur` ↓ | 7 | 18 | 3 | 3 | 10 |
-| `transportCostEur` ↓ | 5 | 8 | 4 | 8 | 5 |
-| `accommodationMidRangeEur` ↓ | 5 | 10 | 2 | 16 | 3 |
-| `healthcareIndex` ↑ | 14 | 6 | 20 | 3 | 16 |
-| `internetMbps` ↑ | 9 | 6 | 12 | 3 | 6 |
-| `aqi` ↓ | 9 | 6 | 15 | 5 | 8 |
-| `sunHoursPerYear` ↑ | 3 | 0 | 4 | 8 | 2 |
-| `touristAttractions` ↑ | 3 | 2 | 2 | 14 | 1 |
-| `unescoSites` ↑ | 2 | 1 | 2 | 12 | 1 |
-| `areaKm2` ↑ | 0 | 0 | 0 | 0 | 2 |
-| `density` ↓ | 0 | 0 | 0 | 0 | 1 |
-| `avgTemperature` (ideal: 18–24 °C) | 0 | 1 | 2 | 4 | 1 |
+| Índice de seguridad ↑ | 16 | 10 | 18 | 14 | 18 |
+| Nivel de inglés ↑ | 5 | 4 | 6 | 6 | 6 |
+| Coste de vida ↓ | 11 | 20 | 5 | 4 | 12 |
+| Salario neto medio ↑ | 11 | 8 | 5 | 0 | 8 |
+| Alquiler medio ↓ | 7 | 18 | 3 | 3 | 10 |
+| Coste del transporte ↓ | 5 | 8 | 4 | 8 | 5 |
+| Alojamiento de gama media ↓ | 5 | 10 | 2 | 16 | 3 |
+| Índice de sanidad ↑ | 14 | 6 | 20 | 3 | 16 |
+| Internet ↑ | 9 | 6 | 12 | 3 | 6 |
+| Calidad del aire ↓ | 9 | 6 | 15 | 5 | 8 |
+| Horas de sol al año ↑ | 3 | 0 | 4 | 8 | 2 |
+| Atracciones turísticas ↑ | 3 | 2 | 2 | 14 | 1 |
+| Lugares UNESCO ↑ | 2 | 1 | 2 | 12 | 1 |
+| Área ↑ | 0 | 0 | 0 | 0 | 2 |
+| Densidad ↓ | 0 | 0 | 0 | 0 | 1 |
+| Temperatura media (ideal: 18–24 °C) | 0 | 1 | 2 | 4 | 1 |
 | **Total** | **100** | **100** | **100** | **100** | **100** |
 
-↑ más es mejor · ↓ menos es mejor · `avgTemperature` se puntúa según la proximidad al rango ideal, no según «cuanto más calor, mejor».
+↑ cuanto más alto, mejor · ↓ cuanto más bajo, mejor · La temperatura media se puntúa por proximidad al rango ideal, no por «cuanto más calor, mejor».
 
-## Idiomas
+### Idiomas
 
-50 idiomas con el **catalán como idioma base**.
+50 idiomas, con el catalán como idioma base.
 
-El idioma se cambia desde el menú desplegable de la cabecera (opción «Idioma del sistema» y 50 idiomas) y se conserva entre sesiones.
+### Fuentes de datos
 
-## Fuentes de datos
+- Demografía y Territorio: Wikidata · GeoNames
+- Medio Ambiente y Clima: Open-Meteo (ERA5 · CAMS)
+- Seguridad y Sociedad: Numbeo · EF English Proficiency Index
+- Economía y Costes: Numbeo · SalaryExplorer
+- Servicios: Ookla Speedtest Global Index · Numbeo
+- Lugares de Interés: OpenStreetMap · UNESCO World Heritage Centre · Wikidata
+- Estancia y Alojamiento: OpenStreetMap · Numbeo · Booking · Hostelworld
 
-Datos municipales oficiales y Eurostat · Climate-Data.org e IQAir (calidad del aire) · Numbeo (seguridad, coste de vida, alquiler y salario) · EF English Proficiency Index · SalaryExplorer · Ookla Speedtest Global Index (internet) · UNESCO World Heritage Centre y organismos oficiales de turismo · Precios de alojamiento (Booking, Hostelworld y Numbeo).
+Los datos son orientativos y pueden variar según el año del estudio. Cuando una ciudad no tiene un dato directo, se asigna la mediana de su país y se marca como estimación en la ficha.
 
-## Créditos
+Atribuciones: © OpenStreetMap contributors (ODbL) · Wikidata (CC0) · GeoNames (CC BY 4.0) · Open-Meteo.
 
-Proyecto de **VirgiliApps** — titular: Oriol Virgili Garrigós.
+### Créditos
+
+Proyecto de VirgiliApps — titular: Oriol Virgili Garrigós.

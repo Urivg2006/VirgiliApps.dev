@@ -1,72 +1,80 @@
-# ExploreCity
+### ExploreCity
 
-A Flutter (Material 3) app to **discover, filter, and compare cities** based on your preferences: demographics, climate, safety, economy, services, and tourism.
+A Flutter (Material 3) app to discover, filter, and compare 10,000 cities around the world.
+Production: https://explorecity.web.app
 
-Main screen with a nighttime hero, search, and filters → city detail page → side-by-side comparison of 2 to 4 cities.
+### Features
 
-**Production:** https://explorecity.web.app
+- City search with 10,000 cities loaded.
+- Score from 0 to 100 with percentile normalization.
+- 14 filters across 6 sections.
+- Detail page with 7 metric sections: Demographics and Territory, Environment and Climate, Safety and Society, Economy and Costs, Services, Places of Interest, and Stay and Accommodation.
+- Comparison of 2 to 4 cities.
+- 50 languages, with Catalan as the base language.
+- Contact and data reporting.
 
-## Features
+### City scoring
 
-- **City search** by name or country, with a quick clear option.
-- **Overall score from 0 to 100**, calculated in the app from percentile-normalized metrics, with category subtotals on the detail page. Five preference profiles (Balance, Budget, Quality of Life, Travel, and Family) adjust the weights through a dropdown in the results header. The list is sorted from highest to lowest score and displays a badge for each city.
-- **14 filters** organized into 6 sections (demographics, environment, safety, economy, services, culture/tourism) in a collapsible panel.
-- **City detail page**: population, temperature, salary, 7 metric sections, places of interest, and sample accommodations.
-- **Comparison of 2 to 4 cities** with side-by-side metrics and the best value in each row highlighted in green.
-- **50 languages**, with a selector in the header and the preference saved on the device.
-- **Contact and data reports**: a form to send messages and report data errors.
+#### Normalization
 
-## City scoring
+Each metric is converted to a percentile rank from 0 to 1 within the loaded cities, so extreme values do not distort the scale. The final score is rescaled across the full 0–100 range: the best city gets 100 and the worst gets 0. Category subtotals are rescaled independently.
 
-Each city receives an **overall score from 0 to 100** and category subtotals, calculated in the app from each city's metrics. Scoring is automatic: when cities are added or updated, percentiles and scores are recalculated as the data is loaded.
+When a city has no direct value, the median for cities in the same country is used and it is marked as an estimate on the detail page, with an “Estimate” badge in the corresponding section. The value is indicative: it is useful for comparison, not as an exact measurement for that city.
 
-### Normalization
+#### Categories
 
-- Each metric is converted to a **percentile rank** (0–1) within the set of loaded cities. This prevents extreme values (for example, an incorrectly imported area) from flattening the rest.
-- The final score is rescaled to span the full 0–100 range: the highest-scoring city gets 100 and the lowest gets 0.
-- Each category's subtotals are rescaled independently so the bars can be compared with one another.
-- If a city is missing a value, that metric is ignored for that city and its weight is redistributed among the available metrics. A missing field is distinguished from a legitimate zero (free transport, 0 °C).
+- Demographics and Territory: population, area, and density.
+- Environment and Climate: average, minimum, and maximum temperature, annual sunshine hours, and air quality (AQI).
+- Safety and Society: safety index and English level.
+- Economy and Costs: cost of living, average rent, and average net salary.
+- Services: internet speed, transport cost, and healthcare index.
+- Places of Interest: tourist attraction score, UNESCO sites, and example places.
+- Stay and Accommodation: budget, mid-range, and luxury prices, and accommodation examples.
 
-### Categories
+#### Profiles and weights
 
-`demographics`, `safety`, `economy`, `services`, `environment`, and `interest`. The detail page only displays categories with a non-zero weight in the active profile.
-
-### Profiles and weights
-
-Choose a profile from the dropdown in the results header. **Balance** is the default profile and is geared toward living in the city.
+The score depends on the selected profile. Each profile distributes 100 points among the metrics: Balance, Budget, Quality of Life, Travel, and Family. In the weight table, an upward arrow means that the higher the value, the better; a downward arrow means that the lower the value, the better. Average temperature is scored based on proximity to the ideal range of 18 to 24 °C.
 
 | Metric | Balance | Budget | Quality of Life | Travel | Family |
 |---|---:|---:|---:|---:|---:|
-| `safetyIndex` ↑ | 16 | 10 | 18 | 14 | 18 |
-| `englishLevel` ↑ | 5 | 4 | 6 | 6 | 6 |
-| `costOfLivingIndex` ↓ | 11 | 20 | 5 | 4 | 12 |
-| `avgNetSalaryEur` ↑ | 11 | 8 | 5 | 0 | 8 |
-| `avgRentEur` ↓ | 7 | 18 | 3 | 3 | 10 |
-| `transportCostEur` ↓ | 5 | 8 | 4 | 8 | 5 |
-| `accommodationMidRangeEur` ↓ | 5 | 10 | 2 | 16 | 3 |
-| `healthcareIndex` ↑ | 14 | 6 | 20 | 3 | 16 |
-| `internetMbps` ↑ | 9 | 6 | 12 | 3 | 6 |
-| `aqi` ↓ | 9 | 6 | 15 | 5 | 8 |
-| `sunHoursPerYear` ↑ | 3 | 0 | 4 | 8 | 2 |
-| `touristAttractions` ↑ | 3 | 2 | 2 | 14 | 1 |
-| `unescoSites` ↑ | 2 | 1 | 2 | 12 | 1 |
-| `areaKm2` ↑ | 0 | 0 | 0 | 0 | 2 |
-| `density` ↓ | 0 | 0 | 0 | 0 | 1 |
-| `avgTemperature` (ideal: 18–24 °C) | 0 | 1 | 2 | 4 | 1 |
+| Safety index ↑ | 16 | 10 | 18 | 14 | 18 |
+| English level ↑ | 5 | 4 | 6 | 6 | 6 |
+| Cost of living ↓ | 11 | 20 | 5 | 4 | 12 |
+| Average net salary ↑ | 11 | 8 | 5 | 0 | 8 |
+| Average rent ↓ | 7 | 18 | 3 | 3 | 10 |
+| Transport cost ↓ | 5 | 8 | 4 | 8 | 5 |
+| Mid-range accommodation ↓ | 5 | 10 | 2 | 16 | 3 |
+| Healthcare index ↑ | 14 | 6 | 20 | 3 | 16 |
+| Internet ↑ | 9 | 6 | 12 | 3 | 6 |
+| Air quality ↓ | 9 | 6 | 15 | 5 | 8 |
+| Annual sunshine hours ↑ | 3 | 0 | 4 | 8 | 2 |
+| Tourist attractions ↑ | 3 | 2 | 2 | 14 | 1 |
+| UNESCO sites ↑ | 2 | 1 | 2 | 12 | 1 |
+| Area ↑ | 0 | 0 | 0 | 0 | 2 |
+| Density ↓ | 0 | 0 | 0 | 0 | 1 |
+| Average temperature (ideal: 18–24 °C) | 0 | 1 | 2 | 4 | 1 |
 | **Total** | **100** | **100** | **100** | **100** | **100** |
 
-↑ higher is better · ↓ lower is better · `avgTemperature` is scored by proximity to the ideal range, not by «hotter is better».
+↑ higher is better · ↓ lower is better · Average temperature is scored by proximity to the ideal range, not by “the hotter, the better”.
 
-## Languages
+### Languages
 
-50 languages with **Catalan as the base language**.
+50 languages, with Catalan as the base language.
 
-Change the language from the header dropdown («System language» plus 50 languages); the selection is preserved between sessions.
+### Data sources
 
-## Data sources
+- Demographics and Territory: Wikidata · GeoNames
+- Environment and Climate: Open-Meteo (ERA5 · CAMS)
+- Safety and Society: Numbeo · EF English Proficiency Index
+- Economy and Costs: Numbeo · SalaryExplorer
+- Services: Ookla Speedtest Global Index · Numbeo
+- Places of Interest: OpenStreetMap · UNESCO World Heritage Centre · Wikidata
+- Stay and Accommodation: OpenStreetMap · Numbeo · Booking · Hostelworld
 
-Official municipal data and Eurostat · Climate-Data.org and IQAir (air quality) · Numbeo (safety, cost of living, rent, and salary) · EF English Proficiency Index · SalaryExplorer · Ookla Speedtest Global Index (internet) · UNESCO World Heritage Centre and official tourism organizations · Accommodation prices (Booking, Hostelworld, Numbeo).
+The data is indicative and may vary depending on the study year. When a city has no direct value, the median for its country is used and it is marked as an estimate on the detail page.
 
-## Credits
+Attributions: © OpenStreetMap contributors (ODbL) · Wikidata (CC0) · GeoNames (CC BY 4.0) · Open-Meteo.
 
-Project by **VirgiliApps** — owner: Oriol Virgili Garrigós.
+### Credits
+
+VirgiliApps project — owner: Oriol Virgili Garrigós.
