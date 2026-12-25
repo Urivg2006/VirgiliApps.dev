@@ -1,4 +1,7 @@
+let solicitudIdioma = 0;
+
 async function canviarIdioma(lang, desarPreferencia = false) {
+  const solicitudActual = ++solicitudIdioma;
   try {
     const idioma = desarPreferencia
       ? window.VirgiliAppsLanguage.setPreferred(lang)
@@ -18,6 +21,9 @@ async function canviarIdioma(lang, desarPreferencia = false) {
     }
 
     const traduccions = await resposta.json();
+    if (solicitudActual !== solicitudIdioma) {
+      return;
+    }
 
     document.documentElement.lang = idioma;
     document.title = traduccions.pageTitle || document.title;
@@ -38,11 +44,44 @@ async function canviarIdioma(lang, desarPreferencia = false) {
   }
 }
 
+window.addEventListener('message', (event) => {
+  const frame = document.querySelector('iframe[src="header.html"]');
+  const origenLocal = window.location.protocol === 'file:' && event.origin === 'null';
+  if (
+    !frame
+    || (event.origin !== window.location.origin && !origenLocal)
+    || event.source !== frame.contentWindow
+  ) {
+    return;
+  }
+
+  const message = event.data;
+  if (message && message.type === 'language-change') {
+    canviarIdioma(message.language, true);
+  } else if (message && message.type === 'header-height') {
+    const height = Number(message.height);
+    if (Number.isFinite(height) && height > 0) {
+      frame.style.height = `${Math.min(Math.max(Math.ceil(height), 56), 400)}px`;
+    }
+  }
+});
+
 window.addEventListener('DOMContentLoaded', () => {
   const selector = document.getElementById('idiomaSelect');
   if (selector) {
     selector.addEventListener('change', (event) => {
-      canviarIdioma(event.target.value, true);
+      const idioma = event.target.value;
+      canviarIdioma(idioma, true);
+
+      if (window.parent !== window) {
+        const targetOrigin = window.location.protocol === 'file:'
+          ? '*'
+          : window.location.origin;
+        window.parent.postMessage(
+          { type: 'language-change', language: idioma },
+          targetOrigin
+        );
+      }
     });
   }
 
