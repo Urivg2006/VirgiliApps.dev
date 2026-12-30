@@ -26,7 +26,14 @@ async function canviarIdioma(lang, desarPreferencia = false) {
     }
 
     document.documentElement.lang = idioma;
-    document.title = traduccions.pageTitle || document.title;
+    const titleElement = document.querySelector('title[data-i18n]');
+    if (titleElement) {
+      const titleKey = titleElement.getAttribute('data-i18n');
+      if (traduccions[titleKey]) {
+        titleElement.textContent = traduccions[titleKey];
+        document.title = traduccions[titleKey];
+      }
+    }
 
     document.querySelectorAll('[data-i18n]').forEach(element => {
       const clau = element.getAttribute('data-i18n');
